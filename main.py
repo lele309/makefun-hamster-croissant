@@ -1,7 +1,8 @@
-import os
-import shutil
+from pathlib import Path
 
-SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "croissant.jpg")
-DST = "/output/entry.png"
-os.makedirs(os.path.dirname(DST), exist_ok=True)
-shutil.copyfile(SRC, DST)
+here = Path(__file__).resolve().parent
+picture = here / "croissant.jpg"
+target = Path("/output/entry.png")
+target.parent.mkdir(parents=True, exist_ok=True)
+payload = picture.read_bytes()
+target.write_bytes(payload)
